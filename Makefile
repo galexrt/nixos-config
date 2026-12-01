@@ -1,5 +1,12 @@
-.PHONY: switch
+.PHONY: check fmt switch
+
+check:
+	nix flake check --all-systems
+
+fmt:
+	nix fmt
+
 switch:
-	sudo cp -rv . /etc/nixos/
+	sudo rsync -a --exclude='/.git/' ./ /etc/nixos/
 	sudo nixos-rebuild switch --flake '/etc/nixos#' --show-trace --option cores 8 --option max-jobs 8
 
