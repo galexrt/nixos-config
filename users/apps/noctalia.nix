@@ -394,7 +394,21 @@
             };
           };
           battery = {
-            warning_threshold = 30;
+            actions = {
+              middle = "none";
+            };
+          };
+          bluetooth = {
+            actions = {
+              middle = "none";
+            };
+          };
+          brightness = {
+            actions = {
+              middle = "none";
+            };
+          };
+          caffeine = {
             actions = {
               middle = "none";
             };
@@ -442,6 +456,31 @@
             actions = {
               middle = "none";
               right = "none";
+            };
+          };
+          nightlight = {
+            actions = {
+              middle = "none";
+            };
+          };
+          notifications = {
+            actions = {
+              middle = "none";
+            };
+          };
+          output_volume = {
+            actions = {
+              middle = "none";
+            };
+          };
+          power_profile = {
+            actions = {
+              middle = "none";
+            };
+          };
+          privacy = {
+            actions = {
+              middle = "none";
             };
           };
           ram = {
@@ -503,9 +542,6 @@
             group_by_workspace = true;
             hide_empty_workspaces = true;
             focused_output_only = true;
-            actions = {
-              middle = "none";
-            };
           };
           temp = {
             label_min_width = 32;
@@ -516,6 +552,26 @@
           };
           workspaces = {
             active_pill_size = 1.0;
+            actions = {
+              middle = "none";
+            };
+          };
+          input_volume = {
+            actions = {
+              middle = "none";
+            };
+          };
+          session = {
+            actions = {
+              middle = "none";
+            };
+          };
+          tray = {
+            actions = {
+              middle = "none";
+            };
+          };
+          weather = {
             actions = {
               middle = "none";
             };
