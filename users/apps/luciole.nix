@@ -7,8 +7,18 @@
     enable = true;
     settings = {
       browser = {
-        view_mode = "grid";
-        show_hidden = false;
+        chooser_directories_first = true;
+        chooser_hidden_last = false;
+        chooser_sort_by = "modified";
+        chooser_sort_descending = false;
+
+        activation_mode = "single_click";
+        directories_first = true;
+        hidden_last = false;
+        sort_by = "modified";
+        sort_descending = false;
+        typing_mode = "filter";
+        view_mode = "miller";
       };
     };
   };
