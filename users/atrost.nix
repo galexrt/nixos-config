@@ -92,6 +92,19 @@
       createDirectories = true;
     };
 
+    imports = [
+      inputs.nixcord.homeModules.nixcord
+
+      ./apps/basics.nix
+      ./apps/sway.nix
+      ./apps/browser.nix
+      ./apps/thunderbird.nix
+      ./apps/ide.nix
+      ./apps/dev_tools.nix
+      ./apps/discord.nix
+      ./apps/luciole.nix
+    ];
+
     home.packages = with pkgs; [
       amdgpu_top
       android-tools
@@ -153,9 +166,6 @@
       orca-slicer
       packer
       parsec-bin
-      pcmanfm
-      lxmenu-data # for pcmanfm to show "Installed applications"
-      shared-mime-info # for pcmanfm to recognise different file types
       perl5Packages.AppClusterSSH
       prismlauncher
       projectm-sdl-cpp
@@ -302,18 +312,7 @@
       };
     };
 
-    imports = [
-      inputs.nixcord.homeModules.nixcord
-
-      ./apps/basics.nix
-      ./apps/sway.nix
-      ./apps/browser.nix
-      ./apps/thunderbird.nix
-      ./apps/ide.nix
-      ./apps/dev_tools.nix
-      ./apps/discord.nix
-      ./apps/pcmanfm.nix
-    ];
+    xdg.mime.enable = true;
 
     gtk = {
       enable = true;

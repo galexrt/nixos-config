@@ -69,24 +69,9 @@ in
       source = ./sway/modes/resize;
       target = "${config.xdg.configHome}/sway/modes/resize";
     };
-    home.file."sway-modes-screenshot" = {
-      executable = true;
-      source = ./sway/modes/screenshot;
-      target = "${config.xdg.configHome}/sway/modes/screenshot";
-    };
-
-    # Scripts
-    home.file."sway-grimshot.sh" = {
-      executable = true;
-      source = ./sway/scripts/grimshot.sh;
-      target = "${config.xdg.configHome}/sway/scripts/grimshot.sh";
-    };
-
     home.packages = with pkgs; [
-      grim
       libnotify
       slurp # Also required for xdg-desktop-portal-wlr
-      wl-clipboard
       swaycwd
     ];
 
@@ -95,23 +80,6 @@ in
       package = nixpkgs-master.sway;
 
       checkConfig = false;
-      swaynag = {
-        enable = true;
-        settings = {
-          "" = {
-            edge = "top";
-            font = "DM Sans 11";
-          };
-
-          green = {
-            edge = "top";
-            background = "00AA00";
-            text = "FFFFFF";
-            button-background = "00CC00";
-            message-padding = 10;
-          };
-        };
-      };
 
       # Sway config
       config = {
@@ -169,7 +137,7 @@ in
 
         assigns = {
           "$ws1" = [
-            { app_id = "com.github.th_ch.youtube_music"; }
+            { app_id = "com.github.th-ch.youtube-music"; }
           ];
           "$ws16" = [
             { app_id = "thunderbird"; }
@@ -197,7 +165,6 @@ in
           "type:keyboard" = {
             xkb_options = "grp_led:caps";
             xkb_layout = "de(nodeadkeys)";
-            #xkb_variant = "nodeadkeys";
           };
         };
 
@@ -215,7 +182,7 @@ in
         keybindings = {
           "${cfg.config.modifier}+Mod1+c" = "reload";
           "${cfg.config.modifier}+Shift+e" =
-            "exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'";
+            "exec noctalia msg panel-toggle session";
 
           "${cfg.config.modifier}+Shift+q" = "kill";
           "${cfg.config.modifier}+Return" =
@@ -250,6 +217,7 @@ in
           "${cfg.config.modifier}+space" = "focus mode_toggle";
 
           # Modes are included via the ~/.config/sway/modes/* include
+          "Print" = "exec noctalia msg screenshot-region";
 
           # change borders
           "${cfg.config.modifier}+u" = "border none";
@@ -405,19 +373,6 @@ in
             }
             {
               criteria = {
-                instance = "lxappearance";
-              };
-              command = "floating enable";
-            }
-            {
-              criteria = {
-                app_id = "pcmanfm";
-                title = "Confirm File Replacing";
-              };
-              command = "floating enable";
-            }
-            {
-              criteria = {
                 app_id = "blueberry.py";
               };
               command = "floating enable";
@@ -451,22 +406,9 @@ in
             {
               criteria = {
                 app_id = "";
-                title = "Picture in picture";
-              };
-              command = "floating enable, sticky enable";
-            }
-            {
-              criteria = {
-                app_id = "";
                 title = "Picture-in-Picture";
               };
               command = "floating enable, sticky enable";
-            }
-            {
-              criteria = {
-                app_id = "xsensors";
-              };
-              command = "floating enable";
             }
             {
               criteria = {
@@ -476,13 +418,7 @@ in
             }
             {
               criteria = {
-                title = "Firefox — Sharing Indicator";
-              };
-              command = "floating enable";
-            }
-            {
-              criteria = {
-                title = "Librewolf — Sharing Indicator";
+                title = ".*—Sharing Indicator";
               };
               command = "floating enable";
             }
@@ -493,19 +429,7 @@ in
               };
               command = "floating enable";
             }
-            {
-              criteria = {
-                title = "^wlay$";
-              };
-              command = "floating enable";
-            }
             ## Custom Floating mode
-            {
-              criteria = {
-                class = "Simple-scan";
-              };
-              command = "floating enable";
-            }
             {
               criteria = {
                 app_id = "joplin-app-desktop";
@@ -532,7 +456,7 @@ in
             }
             {
               criteria = {
-                app_id = "com.github.th_ch.youtube_music";
+                app_id = "com.github.th-ch.youtube-music";
               };
               command = "floating enable";
             }
@@ -596,13 +520,6 @@ in
         set $focus_ws [ $focus_after_move == 'true' ] && swaymsg workspace
 
         set $locking $noctaliaMsg session lock
-
-        # screenshot
-        set $grimshot ${config.xdg.configHome}/sway/scripts/grimshot.sh
-        set $screenshot_screen_clipboard $grimshot --notify copy output
-        set $screenshot_screen_file $grimshot --notify save output
-        set $screenshot_selection_clipboard $grimshot --notify copy window
-        set $screenshot_selection_file $grimshot --notify save window
 
         # Laptop/Media buttons
         ## Audio
