@@ -218,6 +218,7 @@ in
 
           # Modes are included via the ~/.config/sway/modes/* include
           "Print" = "exec noctalia msg screenshot-region";
+          "${cfg.config.modifier}+p" = "exec noctalia msg plugin alexander/screen-toolkit:service all toggle";
 
           # change borders
           "${cfg.config.modifier}+u" = "border none";

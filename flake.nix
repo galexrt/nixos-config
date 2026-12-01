@@ -26,8 +26,6 @@
     # Lanzaboote
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
-
-      # Optional but recommended to limit the size of your system closure.
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -66,7 +64,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter/v1.7.0";
+      url = "github:noctalia-dev/noctalia-greeter/v1.7.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole = {

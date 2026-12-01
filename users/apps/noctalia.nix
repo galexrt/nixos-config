@@ -3,7 +3,35 @@
 {
   home-manager.users.atrost = {
     imports = [ inputs.noctalia.homeModules.default ];
-    home.packages = [ pkgs.gpu-screen-recorder ];
+    # Dependencies for the Noctalia community screen toolkit plugin.
+    home.packages = with pkgs; [
+      slurp
+      hyprpicker
+      (tesseract.override {
+        enableLanguages = [
+          "eng"
+          "deu"
+        ];
+      })
+      imagemagick
+      zbar
+      qrencode
+      curl
+      jq
+      ffmpeg # Provides both ffmpeg and ffprobe.
+      coreutils # Provides stat.
+      procps # Provides pkill.
+      xdg-utils # Provides xdg-open.
+      pulseaudio # Provides pactl.
+
+      # Recording backends.
+      gpu-screen-recorder
+      wl-screenrec
+      wf-recorder
+
+      # Optional OCR translation support.
+      translate-shell
+    ];
 
     home.file."noctalia-face" = {
       executable = true;
@@ -22,7 +50,15 @@
           background_opacity = 0.65;
           capsule = true;
           capsule_opacity = 0.95;
-          center = [ "taskbar" ];
+          center = [
+            "sway_mode"
+            "taskbar"
+          ];
+          dead_zone = {
+            actions = {
+              right = "none";
+            };
+          };
           end = [
             "network"
             "sysmon_network_rx"
@@ -57,6 +93,8 @@
             "audio_visualizer"
             "media"
             "weather"
+            "recorder"
+            "screen_toolkit"
           ];
           widget_spacing = 4;
           thickness = 24;
@@ -198,7 +236,11 @@
         };
         plugins = {
           auto_update = "none";
-          enabled = [ "noctalia/screen_recorder" ];
+          enabled = [
+            "noctalia/screen_recorder"
+            "alexander/screen-toolkit"
+            "ismay/sway-mode"
+          ];
           source = [
             {
               enabled = true;
@@ -309,11 +351,13 @@
           wallpaper_scheme = "faithful";
           templates = {
             builtin_ids = [
-              "gtk"
+              "gtk3"
+              "gtk4"
+              "luciole"
               "qt"
               "sway"
-              "luciole"
             ];
+            community_ids = [ "gimp" ];
             enable_builtin_templates = true;
           };
         };
@@ -345,27 +389,58 @@
           audio_visualizer = {
             width = 125;
             show_when_idle = true;
+            actions = {
+              middle = "none";
+            };
           };
-          battery.warning_threshold = 30;
+          battery = {
+            warning_threshold = 30;
+            actions = {
+              middle = "none";
+            };
+          };
           clock = {
             format = "{:%H:%M:%S %a %d.%m.%Y}";
             tooltip_format = "{:%H:%M:%S %a, %b %d}";
+            actions = {
+              middle = "none";
+            };
           };
           media = {
-            max_width = 145;
             show_album_art = true;
             show_progress_ring = true;
             artist_first = true;
             hide_when_no_media = true;
-            max_length = 200;
+            max_length = 180;
             show_progress = true;
             title_scroll = "on_hover";
+            actions = {
+              middle = "none";
+            };
           };
-          recorder.type = "noctalia/screen_recorder:recorder";
+          recorder = {
+            type = "noctalia/screen_recorder:recorder";
+            actions = {
+              middle = "none";
+            };
+          };
+          screen_toolkit = {
+            type = "alexander/screen-toolkit:widget";
+            actions = {
+              middle = "none";
+            };
+          };
+          sway_mode = {
+            type = "ismay/sway-mode:sway-mode";
+            actions = {
+              middle = "none";
+            };
+          };
           network = {
             show_label = true;
             show_vpn_label = true;
             actions = {
+              middle = "none";
               right = "none";
             };
           };
@@ -373,24 +448,36 @@
             label_min_width = 32;
             stat = "ram_pct";
             visualization = "none";
+            actions = {
+              middle = "none";
+            };
           };
           "sysmon_cpu" = {
             label_min_width = 32;
             metric = "cpu";
             type = "sysmon";
             visualization = "none";
+            actions = {
+              middle = "none";
+            };
           };
           "sysmon_cpu_freq" = {
             label_min_width = 58;
             stat = "cpu_freq";
             type = "sysmon";
             visualization = "none";
+            actions = {
+              middle = "none";
+            };
           };
           "sysmon_disk" = {
             label_min_width = 64;
             stat = "disk_free";
             type = "sysmon";
             visualization = "none";
+            actions = {
+              middle = "none";
+            };
           };
           "sysmon_network_rx" = {
             label_min_width = 72;
@@ -398,6 +485,9 @@
             stat = "net_rx";
             type = "sysmon";
             visualization = "none";
+            actions = {
+              middle = "none";
+            };
           };
           "sysmon_network_tx" = {
             label_min_width = 72;
@@ -405,18 +495,30 @@
             stat = "net_tx";
             type = "sysmon";
             visualization = "none";
+            actions = {
+              middle = "none";
+            };
           };
           taskbar = {
             group_by_workspace = true;
             hide_empty_workspaces = true;
             focused_output_only = true;
+            actions = {
+              middle = "none";
+            };
           };
           temp = {
             label_min_width = 32;
             visualization = "none";
+            actions = {
+              middle = "none";
+            };
           };
           workspaces = {
             active_pill_size = 1.0;
+            actions = {
+              middle = "none";
+            };
           };
         };
       };
