@@ -33,7 +33,7 @@ in
         if [ "$${1:-false}" = "true" ]; then
           export WLR_RENDERER="vulkan"
         fi
-        exec ${nixpkgs-master.sway}/bin/sway
+        exec ${nixpkgs-master.sway}/bin/sway --unsupported-gpu
       '';
       target = "${config.home.homeDirectory}/.local/bin/sway-session.sh";
     };
