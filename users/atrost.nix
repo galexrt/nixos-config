@@ -151,7 +151,7 @@
       # Causes "duplicate" kubectl, see PR <https://github.com/NixOS/nixpkgs/pull/555289>
       #minikube
       moonlight-qt
-      mullvad-vpn
+      ivpn-ui
       mumble
       natscli
       ncdu

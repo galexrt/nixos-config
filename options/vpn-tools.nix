@@ -9,7 +9,7 @@ let
 in
 {
   options.myConfig.vpnTools = {
-    enable = lib.mkEnableOption "Tailscale and Mullvad VPN tools";
+    enable = lib.mkEnableOption "VPN and VPN tools";
   };
 
   config = lib.mkIf cfg.enable {
@@ -20,6 +20,6 @@ in
       ];
     };
 
-    services.mullvad-vpn.enable = true;
+    services.ivpn.enable = true;
   };
 }
