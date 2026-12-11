@@ -7,6 +7,6 @@ fmt:
 	nix fmt
 
 switch:
-	sudo rsync -a --exclude='/.git/' ./ /etc/nixos/
+	sudo rsync -rav --delete --exclude='/.git/' ./ /etc/nixos/
 	sudo nixos-rebuild switch --flake '/etc/nixos#' --show-trace --option cores 8 --option max-jobs 8
 
