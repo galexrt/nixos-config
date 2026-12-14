@@ -51,6 +51,19 @@
     packageOverrides = _: { nur = nur; };
   };
 
+  nixpkgs.overlays = [
+    (final: prev: {
+      teamspeak6-client = prev.teamspeak6-client.overrideAttrs (_: rec {
+        version = "6.0.0-beta5.3";
+
+        src = prev.fetchurl {
+          url = "https://files.teamspeak-services.com/pre_releases/client/${version}/teamspeak-client.tar.xz";
+          hash = "sha256-huSjPe8suSKbhvvaNLsRKYVfu76YcM6oIUGZFL83jTU=";
+        };
+      });
+    })
+  ];
+
   home-manager = {
     useUserPackages = true;
     useGlobalPkgs = true;
