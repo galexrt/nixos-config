@@ -60,15 +60,15 @@
 
     # Noctalia Shell
     noctalia = {
-      url = "github:noctalia-dev/noctalia/v5.6.0";
+      url = "github:noctalia-dev/noctalia/v5.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter/v1.7.1";
+      url = "github:noctalia-dev/noctalia-greeter/v1.7.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole = {
-      url = "github:noctalia-dev/luciole";
+      url = "github:noctalia-dev/luciole/v1.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
