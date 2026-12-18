@@ -219,10 +219,10 @@
       protobuf
       protoc-gen-go
       protoc-gen-go-grpc
-      python313
-      python313Packages.libvirt
-      python313Packages.pip
-      python313Packages.requests
+      python314
+      python314Packages.libvirt
+      python314Packages.pip
+      python314Packages.requests
       rustup
       talosctl
       terraform
