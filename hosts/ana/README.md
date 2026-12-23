@@ -15,6 +15,10 @@ The HP OfficeJet Pro 8720 is configured as the default
 printer using HPLIP. Scanning uses the existing HPLIP backend and network
 discovery.
 
+Plasma's Weather Report is configured in the desktop to use Karlsruhe from
+Deutscher Wetterdienst, the closest available result for Remchingen. Plasma
+stores this choice in the user's desktop configuration rather than in Nix.
+
 Ana applies the public repository's `main` branch daily, using its committed
 flake lock file. Push and test changes before deploying this configuration:
 otherwise the next automatic update can revert the machine to an older commit.

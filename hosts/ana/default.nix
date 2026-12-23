@@ -31,6 +31,7 @@
 
   i18n.defaultLocale = "de_DE.UTF-8";
   services.xserver.xkb.layout = "de";
+  hardware.bluetooth.powerOnBoot = false;
 
   # Keep a separate key-based administrative login when ltrost has no sudo.
   users.users.atrost = {
