@@ -29,6 +29,7 @@
   myConfig.gaming.enable = true;
   myConfig.bluetooth.enable = true;
   myConfig.printing.enable = true;
+  myConfig.printing.officejetPro7730.enable = true;
   myConfig.windowsApps.enable = true;
 
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -36,14 +37,19 @@
   services.displayManager.noctalia-greeter.settings.session.default = "Sway (NVIDIA)";
 
   services.displayManager.sessionPackages = [
-    ((pkgs.writeTextDir "share/wayland-sessions/sway-nvidia.desktop" ''
+    (
+      (pkgs.writeTextDir "share/wayland-sessions/sway-nvidia.desktop" ''
         [Desktop Entry]
         Name=Sway (NVIDIA)
         Comment=Sway session using the Vulkan renderer
         Exec=/home/atrost/.local/bin/sway-session.sh true
         Type=Application
         DesktopNames=sway
-      '').overrideAttrs (_: { passthru.providedSessions = [ "sway-nvidia" ]; }))
+      '').overrideAttrs
+        (_: {
+          passthru.providedSessions = [ "sway-nvidia" ];
+        })
+    )
   ];
 
   home-manager.users.atrost.wayland.windowManager.sway.config = {

@@ -210,6 +210,7 @@
 
           modules = [
             disko.nixosModules.disko
+            lanzaboote.nixosModules.lanzaboote
             nur.modules.nixos.default
             home-manager.nixosModules.home-manager
             sops-nix.nixosModules.sops

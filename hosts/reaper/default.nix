@@ -28,6 +28,7 @@
   myConfig.gaming.enable = true;
   myConfig.bluetooth.enable = true;
   myConfig.printing.enable = true;
+  myConfig.printing.officejetPro7730.enable = true;
   myConfig.windowsApps.enable = true;
   myConfig.ai.enable = true;
 

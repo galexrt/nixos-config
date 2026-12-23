@@ -57,7 +57,7 @@ in
     };
 
     environment.systemPackages = with pkgs; [
-      bridge-utils
+      iproute2
       qemu
       freerdp
     ];
