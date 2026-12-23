@@ -5,11 +5,15 @@ partitions, but booting with either SSD missing has not been configured or
 tested. In particular, the Btrfs mounts currently depend on `/dev/mapper/encd2`.
 Expect to use the live installer and adjust the configuration if a disk fails.
 
-The desktop has shortcuts for Firefox, Document Scanner and Nextcloud. To add
+The desktop has shortcuts for Firefox and Document Scanner. To add
 another shortcut, add a desktop entry under `home.file` in `users/ltrost.nix`.
 Nextcloud starts when the user logs in; sign in to the server in the app and
 choose which folders to sync. No account credentials are stored in this
 repository.
+
+The XDG user folders include `Dokumente`, `Bilder`, `Musik`, `Vorlagen` and
+`Öffentlich`. `Desktop`, `Downloads` and `Videos` retain their existing names.
+Changing these paths does not move files from the previous directories.
 
 The HP OfficeJet Pro 8720 is configured as the default
 printer using HPLIP. Scanning uses the existing HPLIP backend and network
@@ -26,9 +30,9 @@ Updates do not reboot the machine automatically. Check `nixos-upgrade.service`
 for failures, and restart periodically to apply kernel updates.
 
 The `ltrost` account has no sudo access. The separate `atrost` account can
-administer the system and accepts the SSH key configured for `ltrost`; SSH
-password authentication is disabled. Verify that key-based access works before
-relying on it for administration.
+administer the system using passwordless sudo and accepts the SSH keys
+configured for `ltrost`; SSH password authentication is disabled. Verify that
+key-based access works before relying on it for administration.
 
 ## Recovering files after an SSD failure
 

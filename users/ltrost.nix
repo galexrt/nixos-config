@@ -50,6 +50,11 @@
       setSessionVariables = true;
       createDirectories = true;
       desktop = "${config.home.homeDirectory}/Desktop";
+      documents = "${config.home.homeDirectory}/Dokumente";
+      music = "${config.home.homeDirectory}/Musik";
+      pictures = "${config.home.homeDirectory}/Bilder";
+      publicShare = "${config.home.homeDirectory}/Öffentlich";
+      templates = "${config.home.homeDirectory}/Vorlagen";
     };
 
     xdg.mimeApps = {
@@ -114,17 +119,29 @@
           Terminal=false
         '';
       };
-      "Desktop/Nextcloud.desktop" = {
-        executable = true;
-        text = ''
-          [Desktop Entry]
-          Type=Application
-          Name=Nextcloud
-          Icon=Nextcloud
-          Exec=${pkgs.nextcloud-client}/bin/nextcloud
-          Terminal=false
+    };
+
+    # Add the scanner once without overwriting the user's other favorites.
+    systemd.user.services.ana-scanner-favorite = {
+      Unit = {
+        Description = "Add Document Scanner to Plasma favorites";
+        After = [ "plasma-plasmashell.service" ];
+        ConditionPathExists = "!%h/.local/state/ana-scanner-favorite-added";
+      };
+      Service = {
+        Type = "oneshot";
+        ExecStart = pkgs.writeShellScript "ana-scanner-favorite" ''
+          set -eu
+          ${pkgs.systemd}/bin/busctl --user call org.kde.ActivityManager \
+            /ActivityManager/Resources/Linking \
+            org.kde.ActivityManager.ResourcesLinking LinkResourceToActivity sss \
+            org.kde.plasma.favorites.applications \
+            applications:org.gnome.SimpleScan.desktop :global
+          mkdir -p "$HOME/.local/state"
+          touch "$HOME/.local/state/ana-scanner-favorite-added"
         '';
       };
+      Install.WantedBy = [ "plasma-workspace.target" ];
     };
 
     xdg.configFile."autostart/nextcloud.desktop".text = ''

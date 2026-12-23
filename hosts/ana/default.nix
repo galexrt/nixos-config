@@ -33,7 +33,7 @@
   services.xserver.xkb.layout = "de";
   hardware.bluetooth.powerOnBoot = false;
 
-  # Keep a separate key-based administrative login when ltrost has no sudo.
+  # Keep a separate key-based administrative login.
   users.users.atrost = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
