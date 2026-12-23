@@ -28,6 +28,11 @@
 
   boot.lanzaboote.extraEfiSysMountPoints = [ "/boot-secondary" ];
   boot.lanzaboote.autoGenerateKeys.enable = true;
+  boot.loader.systemd-boot.consoleMode = "max";
+  boot.plymouth = {
+    enable = true;
+    theme = "breeze";
+  };
 
   i18n.defaultLocale = "de_DE.UTF-8";
   services.xserver.xkb.layout = "de";
