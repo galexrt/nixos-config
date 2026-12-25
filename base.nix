@@ -3,7 +3,6 @@
   inputs,
   lib,
   nixos-unstable,
-  nixpkgs-master,
   pkgs,
   nur,
   ...
@@ -74,7 +73,7 @@
     useUserPackages = true;
     useGlobalPkgs = true;
     extraSpecialArgs = {
-      inherit inputs nixos-unstable nixpkgs-master;
+      inherit inputs nixos-unstable;
     };
   };
 

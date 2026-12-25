@@ -3,7 +3,6 @@
   inputs,
   lib,
   nixos-unstable,
-  nixpkgs-master,
   pkgs,
   ...
 }:
@@ -33,7 +32,7 @@ in
         if [ "$${1:-false}" = "true" ]; then
           export WLR_RENDERER="vulkan"
         fi
-        exec ${nixpkgs-master.sway}/bin/sway --unsupported-gpu
+        exec ${nixos-unstable.sway}/bin/sway --unsupported-gpu
       '';
       target = "${config.home.homeDirectory}/.local/bin/sway-session.sh";
     };
@@ -80,7 +79,7 @@ in
 
     wayland.windowManager.sway = {
       enable = true;
-      package = nixpkgs-master.sway;
+      package = nixos-unstable.sway;
 
       checkConfig = false;
 

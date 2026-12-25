@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  nixpkgs-master,
+  nixos-unstable,
   pkgs,
   ...
 }:
@@ -21,7 +21,7 @@ in
       services.ollama.enable = true;
     })
     (lib.mkIf cfg.tools.enable {
-      environment.systemPackages = [ nixpkgs-master.opencode ];
+      environment.systemPackages = [ nixos-unstable.opencode ];
     })
     (lib.mkIf cfg.amdTools.enable {
       environment.systemPackages = [ pkgs.lact ];

@@ -7,9 +7,6 @@
     nixos-unstable = {
       url = "github:NixOS/nixpkgs/nixos-unstable";
     };
-    nixpkgs-master = {
-      url = "github:NixOS/nixpkgs/master";
-    };
 
     # NUR
     nur = {
@@ -60,15 +57,15 @@
 
     # Noctalia Shell
     noctalia = {
-      url = "github:noctalia-dev/noctalia/v5.7.0";
+      url = "github:noctalia-dev/noctalia/v5.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter/v1.7.2";
+      url = "github:noctalia-dev/noctalia-greeter/v1.7.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     luciole = {
-      url = "github:noctalia-dev/luciole/v1.1.0";
+      url = "github:noctalia-dev/luciole/v1.3.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -95,7 +92,6 @@
       nixpkgs,
       nixos-unstable,
       nixos-hardware,
-      nixpkgs-master,
       nur,
       disko,
       lanzaboote,
@@ -153,7 +149,6 @@
           specialArgs = {
             inherit inputs nixos-hardware;
             nixos-unstable = nixosUnstablePkgs;
-            nixpkgs-master = inputs.nixpkgs-master.legacyPackages.x86_64-linux;
           };
         };
 
@@ -177,7 +172,6 @@
           specialArgs = {
             inherit inputs nixos-hardware;
             nixos-unstable = nixosUnstablePkgs;
-            nixpkgs-master = inputs.nixpkgs-master.legacyPackages.x86_64-linux;
           };
         };
 
@@ -200,7 +194,6 @@
           specialArgs = {
             inherit inputs nixos-hardware;
             nixos-unstable = nixosUnstablePkgs;
-            nixpkgs-master = inputs.nixpkgs-master.legacyPackages.x86_64-linux;
           };
         };
 

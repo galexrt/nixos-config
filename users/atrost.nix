@@ -3,7 +3,6 @@
   inputs,
   lib,
   nixos-unstable,
-  nixpkgs-master,
   pkgs,
   ...
 }:
@@ -206,7 +205,7 @@
       grayjay
       pear-desktop
       vlc
-      nixpkgs-master.yt-dlp
+      nixos-unstable.yt-dlp
 
       # Productivity and desktop applications
       chromium
