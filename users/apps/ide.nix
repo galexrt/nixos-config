@@ -52,13 +52,6 @@ let
       sha256 = "";
       };
 
-      javaLombok = vscode-utils.extensionFromVscodeMarketplace {
-      name = "vscode-lombok";
-      publisher = "GabrielBB";
-      version = "1.0.1";
-      sha256 = "";
-      };
-
       packageJsonUpgrade = vscode-utils.extensionFromVscodeMarketplace {
       name = "package-json-upgrade";
       publisher = "codeandstuff";
@@ -108,45 +101,41 @@ in
     package = nixos-unstable.vscode.fhs;
     mutableExtensionsDir = true;
 
-    #extensions = with pkgs.vscode-extensions; [
-    #  mads-hartmann.bash-ide-vscode
-    #  naumovs.color-highlight
-    #  firefox-devtools.vscode-firefox-debug
-    #  vscjava.vscode-java-debug
-    #  editorconfig.editorconfig
-    #  usernamehw.errorlens
-    #  dbaeumer.vscode-eslint
-    #  eamodio.gitlens
-    #  golang.go
-    #  hashicorp.terraform
-    #  lokalise.i18n-ally
-    #  redhat.java
-    #  ritwickdey.liveserver
-    #  sumneko.lua
-    #  yzhang.markdown-all-in-one
-    #  bierner.markdown-mermaid
-    #  jnoortheen.nix-ide
-    #  bmewburn.vscode-intelephense-client
-    #  esbenp.prettier-vscode
-    #  ms-python.python
-    #  timonwong.shellcheck
-    #  zxh404.vscode-proto3
-    #  redhat.vscode-xml
-    #  redhat.vscode-yaml
-    #  #betterComments
-    #  #betterJinja
-    #  #encodeDecode
-    #  #formattingToggle
-    #  #grammarly
-    #  #moalamriInlineFold
-    #  #javascriptEs6CodeSnippets
-    #  #javaLombok
-    #  #packageJsonUpgrade
-    #  #prettyTSErrors
-    #  #selectedLinesCount
-    #  #vscodeLuaFormat
-    #  #vueVolar
-    #];
+    # Reference only: attribute availability must be checked before enabling.
+    # extensions = with pkgs.vscode-extensions; [
+    #   "4ops".terraform
+    #   bmewburn.vscode-intelephense-client
+    #   bufbuild.vscode-buf
+    #   codeandstuff.package-json-upgrade
+    #   dbaeumer.vscode-eslint
+    #   editorconfig.editorconfig
+    #   edwinhuish.better-comments-next
+    #   esbenp.prettier-vscode
+    #   golang.go
+    #   jnoortheen.nix-ide
+    #   lokalise.i18n-ally
+    #   mitchdenny.ecdc
+    #   mkhl.direnv
+    #   ms-azuretools.vscode-azureterraform
+    #   ms-python.black-formatter
+    #   ms-python.debugpy
+    #   ms-python.python
+    #   ms-python.vscode-pylance
+    #   ms-python.vscode-python-envs
+    #   mtxr.sqltools
+    #   mtxr.sqltools-driver-mysql
+    #   nuxt.mdc
+    #   openai.chatgpt
+    #   openai.codex-audio
+    #   overextended.cfxlua-vscode
+    #   redhat.vscode-yaml
+    #   sumneko.lua
+    #   vitest.explorer
+    #   vue.volar
+    #   waderyan.gitblame
+    #   yoavbls.pretty-ts-errors
+    #   yzhang.markdown-all-in-one
+    # ];
 
     profiles = {
       default = {
@@ -181,15 +170,6 @@ in
           "gopls" = {
             "formatting.gofumpt" = true;
           };
-          "intelephense.environment.phpVersion" = "8.3.8";
-          "java.codeGeneration.generateComments" = true;
-          "java.configuration.runtimes" = [
-            {
-              "name" = "JavaSE-19";
-              "path" = "/usr/lib/jvm/java-19-openjdk";
-            }
-          ];
-          "java.referencesCodeLens.enabled" = true;
           "json.format.keepLines" = true;
           "markdown.preview.fontSize" = 8;
           "notebook.markup.fontSize" = 10;
