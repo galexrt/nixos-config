@@ -37,7 +37,10 @@ in
         config.common = {
           default = "*";
           "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
-          "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+            "gtk"
+          ];
         };
       };
     })

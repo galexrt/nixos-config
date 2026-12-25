@@ -7,7 +7,8 @@
 }:
 
 let
-  workspaceKey = workspace:
+  workspaceKey =
+    workspace:
     if workspace <= 9 then
       "Mod+${toString workspace}"
     else if workspace == 10 then
@@ -16,7 +17,8 @@ let
       "Mod+Alt+${toString (workspace - 10)}"
     else
       "Mod+Alt+0";
-  moveWorkspaceKey = workspace:
+  moveWorkspaceKey =
+    workspace:
     if workspace <= 9 then
       "Mod+Shift+${toString workspace}"
     else if workspace == 10 then

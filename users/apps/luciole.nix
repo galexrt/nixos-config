@@ -31,6 +31,9 @@
     exec = "${inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/luciole %U";
     icon = "system-file-manager";
     terminal = false;
-    categories = [ "System" "FileManager" ];
+    categories = [
+      "System"
+      "FileManager"
+    ];
   };
 }
