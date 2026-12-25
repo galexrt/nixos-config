@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 
@@ -13,6 +14,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    environment.systemPackages = with pkgs; [ sbctl ];
+
     # Lanzaboote replaces the systemd-boot module.
     boot.loader.systemd-boot.enable = lib.mkForce false;
 

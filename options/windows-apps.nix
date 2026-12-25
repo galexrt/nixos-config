@@ -14,6 +14,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    home-manager.users.atrost.home.packages = [ pkgs.winetricks ];
+
     environment.systemPackages = [
       pkgs.wineWow64Packages.stable
       (pkgs.bottles.override { removeWarningPopup = true; })

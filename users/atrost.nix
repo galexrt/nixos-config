@@ -97,6 +97,54 @@
 
     home.username = "atrost";
 
+    home.sessionVariables.BROWSER = "librewolf";
+
+    xdg.mimeApps = {
+      enable = true;
+      defaultApplications = {
+        # LibreWolf
+        "text/html" = "librewolf.desktop";
+        "x-scheme-handler/http" = "librewolf.desktop";
+        "x-scheme-handler/https" = "librewolf.desktop";
+        "x-scheme-handler/about" = "librewolf.desktop";
+        "x-scheme-handler/unknown" = "librewolf.desktop";
+        # Thunderbird
+        "application/x-extension-ics" = "thunderbird.desktop";
+        "message/rfc822" = "thunderbird.desktop";
+        "text/calendar" = "thunderbird.desktop";
+        "x-scheme-handler/mailto" = "thunderbird.desktop";
+        "x-scheme-handler/mid" = "thunderbird.desktop";
+        "x-scheme-handler/webcal" = "thunderbird.desktop";
+        "x-scheme-handler/webcals" = "thunderbird.desktop";
+        # Vesktop
+        "x-scheme-handler/discord" = "vesktop.desktop";
+        # Ferdium
+        "x-scheme-handler/ferdium" = "ferdium.desktop";
+        # Slack
+        "x-scheme-handler/slack" = "slack.desktop";
+        # Steam
+        "x-scheme-handler/steam" = "steam.desktop";
+      }
+      # Luciole
+      // lib.genAttrs [
+        "application/zip"
+        "application/x-tar"
+        "application/x-7z-compressed"
+        "application/vnd.rar"
+        "application/x-rar"
+        "application/x-rar-compressed"
+        "application/x-compressed-tar"
+        "application/x-bzip2-compressed-tar"
+        "application/x-bzip-compressed-tar"
+        "application/x-xz-compressed-tar"
+        "application/x-zstd-compressed-tar"
+        "application/gzip"
+        "application/x-bzip2"
+        "application/x-xz"
+        "application/zstd"
+      ] (_: "dev.noctalia.luciole.desktop");
+    };
+
     xdg.userDirs = {
       enable = true;
       setSessionVariables = true;
@@ -111,138 +159,82 @@
       ./apps/browser.nix
       ./apps/thunderbird.nix
       ./apps/ide.nix
-      ./apps/dev_tools.nix
       ./apps/discord.nix
       ./apps/luciole.nix
     ];
 
     home.packages = with pkgs; [
-      amdgpu_top
-      android-tools
-      audacity
-      #nixos-unstable.beets
+      # System utilities
       btop
-      cabextract
       calc
-      cava
-      inputs.chiri.packages.${stdenv.hostPlatform.system}.default
       dconf
-      dnscontrol
-      docker-compose
-      ethtool
-      exiftool
       fastfetch
-      feishin
-      ferdium
-      ffmpeg
       file
-      filezilla
-      freecad
-      gamescope
-      geeqie
-      gh
-      gimp
-      git-crypt
-      gopass
-      grafana-loki
-      grayjay
-      handbrake
-      hugo
-      imhex
-      inetutils
-      ipcalc
-      jpegoptim
-      kind
-      krew
-      kubectl
-      kubernetes-helm
-      kubeseal
-      libreoffice
-      meld
-      # Causes "duplicate" kubectl, see PR <https://github.com/NixOS/nixpkgs/pull/555289>
-      #minikube
-      moonlight-qt
-      ivpn-ui
-      mumble
-      natscli
       ncdu
-      nixos-unstable.bazecor
-      nixos-unstable.hub
-      nixos-unstable.joplin-desktop
-      nixos-unstable.kubelogin-oidc
-      nodejs_24
-      openssl
-      openvpn
-      optipng
-      orca-slicer
-      packer
-      parsec-bin
-      perl5Packages.AppClusterSSH
-      prismlauncher
-      projectm-sdl-cpp
-      protontricks
-      protonup-qt
-      qemu-utils
-      s5cmd
-      sniffnet
-      shotcut
-      naps2
-      slack
-      sops
-      sshpass
-      stern
-      tailscale-systray
-      teamspeak6-client
-      temurin-bin
+      nixos-unstable.bazecor # For Dygma keyboard customization
       termdown
+
+      # Archives and file transfers
+      cabextract
+      filezilla
       transmission_4-qt
       unrar
-      vhs
-      vlc
-      wallust
-      waypipe
-      wdisplays
-      winetricks
-      woeusb
-      xarchiver
-      mousepad
-      xournalpp
-      xterm
-      pear-desktop
-      nixpkgs-master.yt-dlp
       zip
+
+      # Network and remote access
+      ethtool
+      inetutils
+      ipcalc
+      parsec-bin
+      perl5Packages.AppClusterSSH
+
+      # Security
+      gopass
+      openssl
+      sops
+
+      # Social and communications
+      ferdium
+      slack
+      teamspeak6-client
+
+      # Media and entertainment
+      #nixos-unstable.beets
+      cava
+      feishin
+      ffmpeg
+      grayjay
+      pear-desktop
+      vlc
+      nixpkgs-master.yt-dlp
+
+      # Productivity and desktop applications
+      chromium
+      inputs.chiri.packages.${stdenv.hostPlatform.system}.default
+      libreoffice
+      mousepad
+      naps2
+      nixos-unstable.joplin-desktop
+
+      # Development + Dev Utilities
+      android-tools
+      exiftool
+      meld
+
+      # Creative applications
+      audacity
+      freecad
+      gimp
+      handbrake
+      projectm-sdl-cpp
+      orca-slicer
+      shotcut
+      vhs
+      xournalpp
+
       # PDF
       pdfgrep
       ocrmypdf
-      # Development
-      ansible
-      chromium
-      delve
-      gcc
-      gdal
-      graphviz
-      lua
-      mysql84
-      nixd
-      nixfmt
-      php83
-      php83Packages.composer
-      protobuf
-      protoc-gen-go
-      protoc-gen-go-grpc
-      python314
-      python314Packages.libvirt
-      python314Packages.pip
-      python314Packages.requests
-      rustup
-      talosctl
-      terraform
-      terragrunt
-      nixos-unstable.kubecolor
-      # AI
-      rocmPackages.rocm-runtime
-      rocmPackages.rocminfo
-      nixpkgs-master.opencode
     ];
 
     home.sessionPath = [
@@ -252,23 +244,6 @@
     targets.genericLinux.enable = true;
 
     fonts.fontconfig.enable = true;
-
-    programs.direnv = {
-      enable = true;
-
-      enableBashIntegration = true;
-      enableZshIntegration = true;
-
-      config = {
-        global = {
-          hide_env_diff = true;
-        };
-      };
-
-      nix-direnv = {
-        enable = true;
-      };
-    };
 
     # GPG
     services.gpg-agent = {
@@ -368,7 +343,7 @@
       settings = {
         "org.jkiss.dbeaver.core" = {
           "connection.closeOnSleep" = "true";
-          "dialog.default.folder" = "/home/atrost";
+          "dialog.default.folder" = "${config.home-manager.users.atrost.home.homeDirectory}/Projects";
           "eclipse.preferences.version" = "1";
           "navigator.settings.default.preset" = "advanced";
           "tipOfTheDayInitializer.notFirstRun" = "true";
@@ -379,10 +354,7 @@
     };
   };
 
-  programs.streamcontroller = {
-    enable = false;
-    package = nixos-unstable.streamcontroller;
-  };
+  programs.streamcontroller.enable = false;
 
   /*
     programs.joplin-desktop = {
@@ -404,27 +376,6 @@
       };
     };
   */
-
-  xdg = {
-    mime = {
-      enable = true;
-      defaultApplications = {
-        # Vesktop
-        "x-scheme-handler/discord" = "vesktop.desktop";
-
-        # Browser
-        "text/html" = "librewolf.desktop";
-        "x-scheme-handler/http" = "librewolf.desktop";
-        "x-scheme-handler/https" = "librewolf.desktop";
-        "x-scheme-handler/about" = "librewolf.desktop";
-        "x-scheme-handler/unknown" = "librewolf.desktop";
-      };
-    };
-  };
-
-  programs.kubeswitch = {
-    enable = true;
-  };
 
   services.scx-loader = {
     enable = true;

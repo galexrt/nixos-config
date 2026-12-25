@@ -73,6 +73,9 @@ in
       libnotify
       slurp # Also required for xdg-desktop-portal-wlr
       swaycwd
+      wallust
+      waypipe
+      wdisplays
     ];
 
     wayland.windowManager.sway = {
@@ -181,8 +184,7 @@ in
 
         keybindings = {
           "${cfg.config.modifier}+Mod1+c" = "reload";
-          "${cfg.config.modifier}+Shift+e" =
-            "exec noctalia msg panel-toggle session";
+          "${cfg.config.modifier}+Shift+e" = "exec noctalia msg panel-toggle session";
 
           "${cfg.config.modifier}+Shift+q" = "kill";
           "${cfg.config.modifier}+Return" =
@@ -226,7 +228,9 @@ in
           "${cfg.config.modifier}+n" = "border normal";
           # Start Applications
           "${cfg.config.modifier}+F2" = "exec ${pkgs.librewolf}/bin/librewolf";
-          "${cfg.config.modifier}+F3" = "exec ${inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/luciole";
+          "${cfg.config.modifier}+F3" = "exec ${
+            inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+          }/bin/luciole";
           "${cfg.config.modifier}+F4" = "exec ${nixos-unstable.vscode.fhs}/bin/code";
           ## Joplin
           "${cfg.config.modifier}+F5" = "[con_mark=\"Joplin\"] scratchpad show";

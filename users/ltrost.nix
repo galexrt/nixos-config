@@ -45,6 +45,8 @@
 
     home.username = "ltrost";
 
+    home.sessionVariables.BROWSER = "firefox";
+
     xdg.userDirs = {
       enable = true;
       setSessionVariables = true;
@@ -66,20 +68,23 @@
       };
     };
 
-    xdg.dataFile = lib.mapAttrs (_: name: {
-      text = ''
-        [Desktop Entry]
-        Type=Application
-        Name=${name}
-        NoDisplay=true
-      '';
-    }) {
-      "applications/org.kde.discover.desktop" = "Discover";
-      "applications/org.kde.partitionmanager.desktop" = "KDE Partition Manager";
-      "applications/org.kde.isoimagewriter.desktop" = "ISO Image Writer";
-      "applications/org.kde.ksystemlog.desktop" = "KSystemLog";
-      "applications/hardinfo2.desktop" = "Hardinfo2";
-    };
+    xdg.dataFile =
+      lib.mapAttrs
+        (_: name: {
+          text = ''
+            [Desktop Entry]
+            Type=Application
+            Name=${name}
+            NoDisplay=true
+          '';
+        })
+        {
+          "applications/org.kde.discover.desktop" = "Discover";
+          "applications/org.kde.partitionmanager.desktop" = "KDE Partition Manager";
+          "applications/org.kde.isoimagewriter.desktop" = "ISO Image Writer";
+          "applications/org.kde.ksystemlog.desktop" = "KSystemLog";
+          "applications/hardinfo2.desktop" = "Hardinfo2";
+        };
 
     # Keep these files writable so Plasma can update other settings normally.
     home.activation.plasmaAccessibility = config.lib.dag.entryAfter [ "writeBoundary" ] ''

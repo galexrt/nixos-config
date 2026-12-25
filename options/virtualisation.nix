@@ -47,6 +47,12 @@ in
 
     programs.virt-manager.enable = true;
 
+    home-manager.users.atrost.home.packages = with pkgs; [
+      docker-compose
+      qemu-utils
+      python314Packages.libvirt
+    ];
+
     home-manager.users.atrost.home.file."libvirt-qemu-conf" = {
       text = ''
         # Adapted from /var/lib/libvirt/qemu.conf

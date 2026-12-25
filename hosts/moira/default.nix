@@ -22,6 +22,11 @@
   myConfig.vpnTools.enable = true;
   myConfig.desktop.sway.enable = true;
   myConfig.gaming.enable = true;
+  myConfig.gaming.moonlight.enable = true;
+  myConfig.ai.tools.enable = true;
+  myConfig.ai.amdTools.enable = true;
+  myConfig.development.enable = true;
+  myConfig.development.kubernetes.enable = true;
   myConfig.bluetooth.enable = true;
   myConfig.printing.enable = true;
   myConfig.windowsApps.enable = true;

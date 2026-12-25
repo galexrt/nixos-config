@@ -4,7 +4,6 @@
   lib,
   nixos-unstable,
   nixpkgs-master,
-  options,
   pkgs,
   nur,
   ...
@@ -13,14 +12,21 @@
 {
   imports = [
     ./options/ai.nix
+    ./options/appimage.nix
+    ./options/auto-upgrade.nix
     ./options/binfmt.nix
     ./options/bluetooth.nix
     ./options/desktop.nix
+    ./options/development.nix
     ./options/gaming.nix
     ./options/printing.nix
     ./options/virtualisation.nix
     ./options/vpn-tools.nix
     ./options/windows-apps.nix
+    ./system/desktop.nix
+    ./system/networking.nix
+    ./system/nix.nix
+    ./system/resources.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -73,25 +79,7 @@
   };
 
   # Set your time zone.
-  time.timeZone = "Europe/Berlin";
-
-  # Pick only one of the below networking options.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  networking.networkmanager = {
-    enable = true; # Easiest to use and most distros use this by default.
-    plugins = with pkgs; [ networkmanager-openvpn ];
-  };
-
-  networking.timeServers = [
-    "0.de.pool.ntp.org"
-    "1.de.pool.ntp.org"
-    "2.de.pool.ntp.org"
-  ]
-  ++ options.networking.timeServers.default;
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  time.timeZone = lib.mkDefault "Europe/Berlin";
 
   # Select internationalisation properties.
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
@@ -103,52 +91,16 @@
 
   services.dbus.enable = true;
 
-  # Enable auto mount
-  services.gvfs.enable = true;
-
   programs.zsh = {
     enable = true;
-  };
-
-  programs.nix-index = {
-    enable = true;
-    enableZshIntegration = false;
-    enableBashIntegration = false;
-  };
-
-  # LD Fix
-  programs.nix-ld = {
-    enable = true;
-    libraries =
-      (with pkgs; [
-        stdenv.cc.cc.lib
-      ])
-      ++ options.programs.nix-ld.libraries.default;
-  };
-
-  services.earlyoom = {
-    enable = true;
-    freeSwapThreshold = 5;
-    freeMemThreshold = 5;
-    extraArgs = [
-      "-g"
-      "--avoid"
-      "'^(Xwayland|sway|quickshell|noctalia.*)$'"
-      "--prefer"
-      "'(^|/)(electron|libreoffice|gimp|__debug_bin.*|java|chromium)$'"
-    ];
-    enableNotifications = true;
   };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    appimage-run
     brightnessctl
     curl
     dig
-    evince
-    freetype
     git
     gnumake
     gparted
@@ -156,7 +108,6 @@
     htop
     iotop
     jq
-    lact
     (config.boot.kernelPackages).cpupower
     lm_sensors
     lsof
@@ -168,12 +119,8 @@
     pciutils
     pkg-config
     powertop
-    pulseaudio
     restic
     rsync
-    #nixos-unstable.rustdesk-flutter
-    sbctl
-    screen
     smartmontools
     traceroute
     tree
@@ -181,67 +128,15 @@
     usbutils
     vim
     wget
-    wireguard-tools
-    xdg-utils
     yq
-
   ];
 
-  environment.etc = {
-    "xdg/gtk-2.0/gtkrc".text = ''
-      gtk-error-bell=0
-      gtk-application-prefer-dark-theme=1
-    '';
-    "xdg/gtk-3.0/settings.ini".text = ''
-      [Settings]
-      gtk-error-bell=false
-      gtk-application-prefer-dark-theme=1
-    '';
-    "xdg/gtk-4.0/settings.ini".text = ''
-      [Settings]
-      gtk-error-bell=false
-      gtk-application-prefer-dark-theme=1
-    '';
-  };
-
-  boot.kernel.sysctl = {
-    "fs.inotify.max_user_watches" = 1048576; # default:  8192
-    "fs.inotify.max_user_instances" = 1024; # default:   128
-    "fs.inotify.max_queued_events" = 32768; # default: 16384
-  };
-
-  # Fonts
-  fonts = {
-    packages = with pkgs; [
-      hack-font
-      noto-fonts
-      noto-fonts-cjk-sans
-      noto-fonts-color-emoji
-      roboto
-      font-awesome
-      google-fonts
-      # Microsoft Fonts
-      corefonts
-      vista-fonts
-    ];
-    fontDir.enable = true;
-    fontconfig.defaultFonts.monospace = [
-      "Hack"
-      "Noto Color Emoji"
-    ];
-  };
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = false;
   };
 
   services.gnome.gnome-keyring.enable = false;
-
-  programs.dconf.enable = true;
 
   services.power-profiles-daemon.enable = true;
 
@@ -251,34 +146,6 @@
 
   # Allow sudo without password
   security.sudo.wheelNeedsPassword = false;
-
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
-
-  # Automatic updates every day
-  system.autoUpgrade.enable = true;
-
-  # Automatic GC
-  nix.gc.automatic = true;
-  nix.gc.dates = "weekly";
-  nix.gc.options = "--delete-older-than 14d";
-
-  nix.settings = {
-    auto-optimise-store = true;
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-  };
-
-  # Allow remote build & push
-  nix.settings.trusted-users = [ "atrost" ];
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  networking.firewall.enable = false;
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you

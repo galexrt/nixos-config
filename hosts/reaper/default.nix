@@ -21,16 +21,22 @@
   networking.hostName = "reaper";
 
   myConfig.lanzaboote.enable = true;
+  myConfig.appimage.enable = true;
   myConfig.virtualisation.enable = true;
   myConfig.binfmt.enable = true;
   myConfig.vpnTools.enable = true;
   myConfig.desktop.sway.enable = true;
   myConfig.gaming.enable = true;
+  myConfig.gaming.moonlight.enable = true;
   myConfig.bluetooth.enable = true;
   myConfig.printing.enable = true;
   myConfig.printing.officejetPro7730.enable = true;
   myConfig.windowsApps.enable = true;
-  myConfig.ai.enable = true;
+  myConfig.ai.local.enable = true;
+  myConfig.ai.tools.enable = true;
+  myConfig.ai.amdTools.enable = true;
+  myConfig.development.enable = true;
+  myConfig.development.kubernetes.enable = true;
 
   home-manager.users.atrost = {
     wayland.windowManager.sway.config = {

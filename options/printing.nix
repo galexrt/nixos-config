@@ -35,16 +35,9 @@ in
         extraBackends = [ hplipWithDeskjet1510ScanFix ];
       };
 
-      services = {
-        printing = {
-          enable = true;
-          drivers = [ hplipWithDeskjet1510ScanFix ];
-        };
-        avahi = {
-          enable = true;
-          nssmdns4 = true;
-          openFirewall = true;
-        };
+      services.printing = {
+        enable = true;
+        drivers = [ hplipWithDeskjet1510ScanFix ];
       };
     })
   ];

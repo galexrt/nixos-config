@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   nixos-hardware,
   ...
 }:
@@ -24,6 +23,7 @@
     bluetooth.enable = true;
     printing.enable = true;
     lanzaboote.enable = true;
+    autoUpgrade.enable = true;
   };
 
   boot.lanzaboote.extraEfiSysMountPoints = [ "/boot-secondary" ];
@@ -45,15 +45,7 @@
     openssh.authorizedKeys.keys = config.users.users.ltrost.openssh.authorizedKeys.keys;
   };
 
-  networking.firewall.enable = lib.mkForce true;
   services.openssh.settings.PasswordAuthentication = false;
-
-  system.autoUpgrade = {
-    flake = "github:galexrt/nixos-config/main#ana";
-    upgrade = false;
-    dates = "daily";
-    allowReboot = false;
-  };
 
   hardware.printers = {
     ensureDefaultPrinter = "HP_OfficeJet_Pro_8720";
