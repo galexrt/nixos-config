@@ -50,6 +50,10 @@ in
       home-manager.users.atrost.programs = {
         bash.shellAliases.kubectl = "kubecolor";
         zsh.shellAliases.kubectl = "kubecolor";
+        # Fix issues with the kubectl completion probably caused by the kubecolor alias
+        zsh.initContent = lib.mkAfter ''
+          compdef _kubectl kubecolor
+        '';
       };
       home-manager.users.atrost.home.packages = with pkgs; [
         kind
@@ -57,7 +61,7 @@ in
         kubectl
         kubernetes-helm
         kubeseal
-        # Workaround for duplicate kubectl: https://github.com/NixOS/nixpkgs/pull/555289
+        # Workaround for duplicate kubectl: <https://github.com/NixOS/nixpkgs/pull/555289>
         (lib.lowPrio pkgs.minikube)
         kubecolor
         kubelogin-oidc
