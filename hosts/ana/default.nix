@@ -62,5 +62,6 @@
   services.displayManager = {
     autoLogin.enable = true;
     autoLogin.user = "ltrost";
+    sddm.autoNumlock = true;
   };
 }
