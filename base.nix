@@ -36,7 +36,7 @@
   boot.swraid.enable = false;
 
   # Linux kernel
-  boot.kernelPackages = lib.mkDefault (pkgs.linuxPackagesFor (pkgs.linuxKernel.kernels.linux_zen));
+  boot.kernelPackages = lib.mkDefault (pkgs.linuxPackagesFor (pkgs.linuxKernel.kernels.linux_7_3));
 
   hardware = {
     enableAllFirmware = true;
