@@ -213,7 +213,6 @@
       libreoffice
       mousepad
       naps2
-      nixos-unstable.joplin-desktop
 
       # Development + Dev Utilities
       android-tools
@@ -239,6 +238,30 @@
     home.sessionPath = [
       "$HOME/Projects/go/bin"
     ];
+
+    programs.joplin-desktop = {
+      enable = true;
+      package = nixos-unstable.joplin-desktop;
+      settings = {
+        dateFormat = "YYYY-MM-DD";
+        "editor" = "code";
+        "editor.codeView" = false;
+        locale = "en_US";
+        "markdown.plugin.softbreaks" = false;
+        "markdown.plugin.typographer" = false;
+        noteVisiblePanes = [ "editor" ];
+        "notes.sortOrder.field" = "order";
+        "spellChecker.languages" = [ "en-US" "de-DE" ];
+        "style.editor.fontSize" = 14;
+        theme = 2;
+        windowContentZoomFactor = 100;
+        richTextBannerDismissed = true;
+
+        "sync.interval" = 300;
+        "sync.target" = 5;
+        "sync.maxConcurrentConnections" = 8;
+      };
+    };
 
     targets.genericLinux.enable = true;
 
@@ -355,27 +378,6 @@
   };
 
   programs.streamcontroller.enable = false;
-
-  /*
-    programs.joplin-desktop = {
-      enable = true;
-      extraConfig = {
-        "dateFormat" = "YYYY-MM-DD";
-        "theme" = 22;
-        "style.editor.fontSize" = 10;
-        "editor.beta" = true;
-        "spellChecker.languages" = [
-          "en-US"
-          "de"
-        ];
-      };
-      package = nixos-unstable.joplin-desktop;
-      sync = {
-        interval = "5m";
-        target = "nextcloud";
-      };
-    };
-  */
 
   services.scx-loader = {
     enable = true;
