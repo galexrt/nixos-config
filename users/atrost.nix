@@ -254,7 +254,10 @@
         "markdown.plugin.typographer" = false;
         noteVisiblePanes = [ "editor" ];
         "notes.sortOrder.field" = "order";
-        "spellChecker.languages" = [ "en-US" "de-DE" ];
+        "spellChecker.languages" = [
+          "en-US"
+          "de-DE"
+        ];
         "style.editor.fontSize" = 14;
         theme = 2;
         windowContentZoomFactor = 100;
