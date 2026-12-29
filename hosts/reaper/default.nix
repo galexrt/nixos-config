@@ -21,6 +21,12 @@
   networking.hostName = "reaper";
 
   myConfig.lanzaboote.enable = true;
+  boot.lanzaboote.extraEfiSysMountPoints = [
+    "/boot-secondary"
+    "/boot-third"
+    "/boot-fourth"
+  ];
+
   myConfig.appimage.enable = true;
   myConfig.virtualisation.enable = true;
   myConfig.binfmt.enable = true;

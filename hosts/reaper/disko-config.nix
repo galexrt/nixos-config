@@ -47,6 +47,7 @@
               content = {
                 type = "filesystem";
                 format = "vfat";
+                mountpoint = "/boot-secondary";
                 mountOptions = [
                   "fmask=0077"
                   "umask=0077"
@@ -80,6 +81,7 @@
               content = {
                 type = "filesystem";
                 format = "vfat";
+                mountpoint = "/boot-third";
                 mountOptions = [
                   "fmask=0077"
                   "umask=0077"
@@ -113,6 +115,7 @@
               content = {
                 type = "filesystem";
                 format = "vfat";
+                mountpoint = "/boot-fourth";
                 mountOptions = [
                   "fmask=0077"
                   "umask=0077"

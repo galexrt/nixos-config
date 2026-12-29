@@ -14,9 +14,12 @@ This list contains most repositories that I either copied or got inspired by:
 
 Contains my per machine config.
 
-## Manual Steps
+- Disko is used for the disk layout and partition management on my machines.
 
-Manual steps/things to do/import for other programs to fit the style of my config.
+## Development
 
-* Firefox/Librewolf: https://addons.mozilla.org/en-US/firefox/addon/oled-dark/
-* Thunerbird: https://addons.thunderbird.net/en-US/thunderbird/addon/dark-black-theme/
+### Formatting
+
+```bash
+make format
+```

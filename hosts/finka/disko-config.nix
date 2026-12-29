@@ -13,6 +13,7 @@
               content = {
                 type = "filesystem";
                 format = "vfat";
+                mountpoint = "/boot-secondary";
                 mountOptions = [
                   "fmask=0022"
                   "dmask=0022"

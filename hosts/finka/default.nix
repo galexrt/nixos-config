@@ -22,6 +22,8 @@
   networking.hostName = "finka";
 
   myConfig.lanzaboote.enable = true;
+  boot.lanzaboote.extraEfiSysMountPoints = [ "/boot-secondary" ];
+
   myConfig.appimage.enable = true;
   myConfig.virtualisation.enable = true;
   myConfig.binfmt.enable = true;
