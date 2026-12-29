@@ -241,7 +241,10 @@
 
     programs.joplin-desktop = {
       enable = true;
-      package = nixos-unstable.joplin-desktop;
+      # Temporary workaround from https://github.com/NixOS/nixpkgs/issues/597420#issuecomment-7427354815.
+      package = nixos-unstable.joplin-desktop.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ../patches/joplin-desktop-fix-clipboard-electron-44.patch ];
+      });
       settings = {
         dateFormat = "YYYY-MM-DD";
         "editor" = "code";
