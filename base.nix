@@ -18,6 +18,7 @@
     ./options/desktop.nix
     ./options/development.nix
     ./options/gaming.nix
+    ./options/laptop.nix
     ./options/printing.nix
     ./options/virtualisation.nix
     ./options/vpn-tools.nix
