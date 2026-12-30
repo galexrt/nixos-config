@@ -30,6 +30,7 @@
   myConfig.bluetooth.enable = true;
   myConfig.printing.enable = true;
   myConfig.windowsApps.enable = true;
+  myConfig.laptop.brightness = true;
 
   home-manager.users.atrost.wayland.windowManager.sway.config = {
     output = {

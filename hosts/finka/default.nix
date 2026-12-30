@@ -39,6 +39,7 @@
   myConfig.ai.amdTools.enable = true;
   myConfig.development.enable = true;
   myConfig.development.kubernetes.enable = true;
+  myConfig.laptop.brightness = true;
 
   services.xserver.videoDrivers = [ "nvidia" ];
 

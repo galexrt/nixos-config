@@ -42,7 +42,7 @@
     enableAllFirmware = true;
 
     acpilight = {
-      enable = true;
+      enable = lib.mkDefault true;
     };
 
     graphics = {
@@ -97,30 +97,25 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    brightnessctl
     curl
     dig
     git
     gnumake
-    gparted
-    gptfdisk
     htop
     iotop
     jq
     (config.boot.kernelPackages).cpupower
-    lm_sensors
     lsof
     mtr
     nixpkgs-fmt
     nvme-cli
-    parallel
     parted
     pciutils
     pkg-config
     powertop
-    restic
     rsync
     smartmontools
+    tmux
     traceroute
     tree
     unzip

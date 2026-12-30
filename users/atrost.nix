@@ -213,6 +213,7 @@
       libreoffice
       mousepad
       naps2
+      qalculate-gtk
 
       # Development + Dev Utilities
       android-tools
