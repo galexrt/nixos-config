@@ -219,6 +219,7 @@
       android-tools
       exiftool
       meld
+      rom
 
       # Creative applications
       audacity
