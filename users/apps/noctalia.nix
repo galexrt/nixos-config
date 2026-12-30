@@ -357,7 +357,11 @@
               "qt"
               "sway"
             ];
-            community_ids = [ "gimp" ];
+            community_ids = [
+              "gimp"
+              "thunderbird"
+              "tmux"
+            ];
             enable_builtin_templates = true;
           };
         };
