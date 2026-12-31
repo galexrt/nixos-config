@@ -102,6 +102,7 @@
     '';
 
     home.packages = with pkgs; [
+      libreoffice
       nextcloud-client
       simple-scan
     ];
