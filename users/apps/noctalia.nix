@@ -137,7 +137,7 @@
           enabled = true;
           fingerprint = false;
           tint_intensity = 0.0;
-          transition = [ ];
+          transition = [ "crt" ];
         };
         lockscreen_widgets = {
           enabled = true;
@@ -154,6 +154,35 @@
             visible = true;
           };
 
+          # Lock screen login box settings for each output
+          ## Desktop outputs
+          widget."lockscreen-login-box@DP-1" = {
+            box_height = 196.0;
+            box_width = 810.0;
+            cx = 1280.0;
+            cy = 1258.0;
+            output = "DP-2";
+            placement_height = 1440.0;
+            placement_width = 2560.0;
+            rotation = 0.0;
+            type = "login_box";
+            settings = {
+              background_color = "surface_variant";
+              background_opacity = 0.88;
+              background_radius = 12.0;
+              center_password_text = false;
+              input_opacity = 1.0;
+              input_radius = 6.0;
+              layout = "regular";
+              show_caps_lock = true;
+              show_keyboard_layout = true;
+              show_login_button = true;
+              show_media = true;
+              show_session_buttons = true;
+              show_unlock_hint = false;
+              show_weather = true;
+            };
+          };
           widget."lockscreen-login-box@DP-2" = {
             box_height = 196.0;
             box_width = 810.0;
@@ -182,6 +211,7 @@
             };
           };
 
+          ## Laptop outputs
           widget."lockscreen-login-box@eDP-1" = {
             box_height = 196.0;
             box_width = 810.0;
@@ -235,7 +265,7 @@
           };
         };
         plugins = {
-          auto_update = "none";
+          auto_update = "all";
           enabled = [
             "noctalia/screen_recorder"
             "alexander/screen-toolkit"
@@ -371,7 +401,7 @@
           enabled = true;
           fill_color = "#000000";
           fill_mode = "crop";
-          transition = [ "fade" ];
+          transition = [ "crt" ];
           transition_duration = 1500;
           transition_on_startup = false;
           automation = {
