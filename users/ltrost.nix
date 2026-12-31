@@ -166,6 +166,30 @@
       Install.WantedBy = [ "plasma-workspace.target" ];
     };
 
+    systemd.user.services.ana-libreoffice-favorites = {
+      Unit = {
+        Description = "Add LibreOffice and Writer to Plasma favorites";
+        After = [ "plasma-plasmashell.service" ];
+        ConditionPathExists = "!%h/.local/state/ana-libreoffice-favorites-added";
+      };
+      Service = {
+        Type = "oneshot";
+        ExecStart = pkgs.writeShellScript "ana-libreoffice-favorites" ''
+          set -eu
+          for desktop in startcenter.desktop writer.desktop; do
+            ${pkgs.systemd}/bin/busctl --user call org.kde.ActivityManager \
+              /ActivityManager/Resources/Linking \
+              org.kde.ActivityManager.ResourcesLinking LinkResourceToActivity sss \
+              org.kde.plasma.favorites.applications \
+              "applications:$desktop" :global
+          done
+          mkdir -p "$HOME/.local/state"
+          touch "$HOME/.local/state/ana-libreoffice-favorites-added"
+        '';
+      };
+      Install.WantedBy = [ "plasma-workspace.target" ];
+    };
+
     xdg.configFile."autostart/nextcloud.desktop".text = ''
       [Desktop Entry]
       Type=Application
