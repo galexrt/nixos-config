@@ -1,7 +1,15 @@
-{ inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  home-manager.users.atrost = {
+  options.myConfig.noctalia.hibernate.enable = lib.mkEnableOption "the Noctalia session menu hibernate button";
+
+  config.home-manager.users.atrost = {
     imports = [ inputs.noctalia.homeModules.default ];
     # Dependencies for the Noctalia community screen toolkit plugin.
     home.packages = with pkgs; [
@@ -348,7 +356,7 @@
                 action = "command";
                 command = "systemctl hibernate";
                 countdown_seconds = 5.0;
-                enabled = true;
+                enabled = config.myConfig.noctalia.hibernate.enable;
                 glyph = "hibernate";
                 label = "Lock & Hibernate";
                 shortcut = "4";

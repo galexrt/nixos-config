@@ -29,6 +29,7 @@
   myConfig.binfmt.enable = true;
   myConfig.vpnTools.enable = true;
   myConfig.desktop.sway.enable = true;
+  myConfig.noctalia.hibernate.enable = true;
   myConfig.gaming.enable = true;
   myConfig.gaming.moonlight.enable = true;
   myConfig.bluetooth.enable = true;
